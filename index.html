@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My App - Download Now</title>
+   
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 45%, #1b133a 100%);
+            background-attachment: fixed;
+            color: #fff;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #6c63ff 0%, #5b48ee 45%, #4d40d9 100%);
+        }
+
+        .gradient-btn {
+            background: linear-gradient(135deg, #6c63ff 0%, #4d40d9 100%);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s ease;
+            box-shadow: 0 20px 40px rgba(93, 72, 255, 0.25);
+        }
+
+        .gradient-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -110%;
+            width: 120%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 60%);
+            transition: left 0.35s ease;
+            z-index: 1;
+        }
+
+        .gradient-btn:hover::before {
+            left: 0;
+        }
+
+        .gradient-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 28px 60px rgba(93, 72, 255, 0.32);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 22px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18);
+            transition: all 0.35s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.22);
+            transform: translateY(-6px);
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.24);
+        }
+
+        .glass-nav {
+            background: rgba(10, 8, 31, 0.78);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+        }
+
+        .section-bg {
+            background: rgba(15, 12, 41, 0.52);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+        }
+
+        .section-title {
+            max-width: 42rem;
+            margin: 0 auto 1rem auto;
+        }
+
+        .section-subtitle {
+            color: #c1c8eb;
+            max-width: 34rem;
+            margin: 0 auto;
+            line-height: 1.75;
+        }
+
+        .hover-lift {
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 28px 68px rgba(82, 72, 195, 0.24);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.85s ease-in-out forwards;
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.85s ease-out forwards;
+        }
+
+        .fade-in-down {
+            animation: fadeInDown 0.85s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(36px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-36px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0px) scale(1);
+            }
+
+            50% {
+                transform: translateY(-16px) scale(1.02);
+            }
+        }
+
+        .float-animation {
+            animation: float 6s ease-in-out infinite alternate;
+        }
+
+        .screenshot-card {
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .screenshot-card:hover {
+            transform: scale(1.05) translateY(-6px);
+            box-shadow: 0 32px 64px rgba(58, 58, 124, 0.32);
+        }
+
+        .feature-card {
+            transition: all 0.35s ease;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 60px rgba(80, 64, 209, 0.22);
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #9db5ff 0%, #c585ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .pulse-glow {
+            animation: pulseGlow 2.8s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%,
+            100% {
+                box-shadow: 0 0 18px rgba(109, 98, 255, 0.28);
+            }
+
+            50% {
+                box-shadow: 0 0 42px rgba(109, 98, 255, 0.42);
+            }
+        }
+
+        .soft-text {
+            color: #d7d7ff;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="fixed w-full top-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2 fade-in-down">
+                    <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center shadow-lg">
+                        <i class="fas fa-mobile-alt text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold gradient-text">My App</span>
+                </div>
+                <div class="hidden md:flex gap-8 fade-in-down" style="animation-delay: 0.1s;">
+                    <a href="#features" class="text-gray-300 hover:text-white transition duration-300 relative group">
+                        Features
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 gradient-bg group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="#screenshots"
+                        class="text-gray-300 hover:text-white transition duration-300 relative group">
+                        Screenshots
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 gradient-bg group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="#download" class="text-gray-300 hover:text-white transition duration-300 relative group">
+                        Download
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 gradient-bg group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-36 pb-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="absolute inset-0 overflow-hidden">
+            <div
+                class="absolute top-16 left-6 w-72 h-72 bg-blue-500 rounded-full mix-blend-screen filter blur-3xl opacity-25 float-animation"></div>
+            <div class="absolute top-28 right-8 w-96 h-96 bg-purple-500 rounded-full mix-blend-screen filter blur-3xl opacity-25 float-animation"
+                style="animation-delay: 0.8s;"></div>
+            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-pink-500 rounded-full mix-blend-screen filter blur-3xl opacity-18 float-animation"
+                style="animation-delay: 1.7s;"></div>
+        </div>
+        <div class="max-w-5xl mx-auto text-center fade-in relative z-10">
+            <div class="mb-8 flex justify-center fade-in-up" style="animation-delay: 0.2s;">
+                <div class="w-24 h-24 gradient-bg rounded-[32px] flex items-center justify-center shadow-[0_36px_80px_rgba(74,63,255,0.22)] pulse-glow">
+                    <i class="fas fa-diamond text-white text-5xl"></i>
+                </div>
+            </div>
+            <h1 class="text-5xl sm:text-7xl font-bold mb-5 text-white fade-in-up" style="animation-delay: 0.3s;">
+                My App
+            </h1>
+            <p class="text-lg sm:text-2xl text-slate-300 max-w-3xl mx-auto mb-10 fade-in-up section-subtitle"
+                style="animation-delay: 0.4s;">
+                A premium mobile experience built for speed, security, and elegant control — all in one stunning app.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-14 fade-in-up" style="animation-delay: 0.5s;">
+                <a href="/app.apk" download="app.apk"
+                    class="gradient-btn text-white font-semibold py-4 px-9 rounded-3xl flex items-center justify-center gap-3 text-lg">
+                    <i class="fas fa-download"></i>
+                    Download APK
+                </a>
+                <a href="#features"
+                    class="glass-card text-white font-semibold py-4 px-9 rounded-3xl hover:shadow-lg flex items-center justify-center gap-3 text-lg">
+                    Explore Features
+                    <i class="fas fa-arrow-down"></i>
+                </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto text-sm text-slate-300 fade-in-up"
+                style="animation-delay: 0.6s;">
+                <div class="glass-card px-6 py-4">
+                    <p class="font-semibold gradient-text">1M+</p>
+                    <p class="mt-1">Downloads</p>
+                </div>
+                <div class="glass-card px-6 py-4">
+                    <p class="font-semibold gradient-text">4.8★</p>
+                    <p class="mt-1">Average rating</p>
+                </div>
+                <div class="glass-card px-6 py-4">
+                    <p class="font-semibold gradient-text">100K+</p>
+                    <p class="mt-1">Active users</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Info Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 relative section-bg">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 text-center">
+                <div class="glass-card p-8 hover-lift fade-in-up" style="animation-delay: 0.1s;">
+                    <p class="gradient-text text-sm font-semibold mb-3 uppercase tracking-[0.3em]">Version</p>
+                    <p class="text-3xl font-bold text-white">1.0.0</p>
+                </div>
+                <div class="glass-card p-8 hover-lift fade-in-up" style="animation-delay: 0.2s;">
+                    <p class="gradient-text text-sm font-semibold mb-3 uppercase tracking-[0.3em]">Size</p>
+                    <p class="text-3xl font-bold text-white">25 MB</p>
+                </div>
+                <div class="glass-card p-8 hover-lift fade-in-up" style="animation-delay: 0.3s;">
+                    <p class="gradient-text text-sm font-semibold mb-3 uppercase tracking-[0.3em]">Updated</p>
+                    <p class="text-3xl font-bold text-white">May 2026</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 px-4 sm:px-6 lg:px-8 relative section-bg">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-center text-white mb-4 fade-in-up section-title">Amazing Features</h2>
+            <p class="text-center section-subtitle mb-16 fade-in-up" style="animation-delay: 0.1s;">Discover what makes our
+                app truly exceptional with premium security, elegant performance, and effortless workflows.</p>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="feature-card p-10 rounded-[28px] hover-lift fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="w-20 h-20 gradient-bg rounded-3xl flex items-center justify-center mb-6 shadow-[0_20px_50px_rgba(77,64,217,0.22)]">
+                        <i class="fas fa-lightning-bolt text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-4">Lightning Fast</h3>
+                    <p class="text-slate-300 leading-relaxed">Optimized performance with cutting-edge tech for a smooth user experience.</p>
+                </div>
+                <div class="feature-card p-10 rounded-[28px] hover-lift fade-in-up" style="animation-delay: 0.3s;">
+                    <div class="w-20 h-20 gradient-bg rounded-3xl flex items-center justify-center mb-6 shadow-[0_20px_50px_rgba(77,64,217,0.22)]">
+                        <i class="fas fa-shield-alt text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-4">Secure & Safe</h3>
+                    <p class="text-slate-300 leading-relaxed">Enterprise-grade protection with end-to-end encryption for your data.</p>
+                </div>
+                <div class="feature-card p-10 rounded-[28px] hover-lift fade-in-up" style="animation-delay: 0.4s;">
+                    <div class="w-20 h-20 gradient-bg rounded-3xl flex items-center justify-center mb-6 shadow-[0_20px_50px_rgba(77,64,217,0.22)]">
+                        <i class="fas fa-users text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-4">User Friendly</h3>
+                    <p class="text-slate-300 leading-relaxed">Intuitive interface designed for everyone, from beginners to experts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots Section -->
+    <section id="screenshots" class="py-24 px-4 sm:px-6 lg:px-8 relative section-bg">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-center text-white mb-4 fade-in-up section-title">App Screenshots</h2>
+            <p class="text-center section-subtitle mb-16 fade-in-up" style="animation-delay: 0.1s;">See our polished interface in action with sleek visuals designed for modern workflows.</p>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="screenshot-card glass-card p-5 hover-lift fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="bg-slate-950 aspect-video rounded-[28px] overflow-hidden shadow-[0_30px_60px_rgba(0,0,0,0.25)]">
+                        <img src="/assets/screenshot1.jpeg" alt="Screenshot 1" class="w-full h-full object-cover" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22600%22%3E%3Crect fill=%22%23667eea%22 width=%22400%22 height=%22600%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2224%22 fill=%22white%22 text-anchor=%22middle%22 dy=%22.3em%22%3EScreenshot 1%3C/text%3E%3C/svg%3E'">
+                    </div>
+                    <p class="mt-5 text-center font-semibold text-white">Dashboard</p>
+                </div>
+                <div class="screenshot-card glass-card p-5 hover-lift fade-in-up" style="animation-delay: 0.3s;">
+                    <div class="bg-slate-950 aspect-video rounded-[28px] overflow-hidden shadow-[0_30px_60px_rgba(0,0,0,0.25)]">
+                        <img src="/assets/screenshot1.jpeg" alt="Screenshot 2" class="w-full h-full object-cover" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22600%22%3E%3Crect fill=%22%23764ba2%22 width=%22400%22 height=%22600%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2224%22 fill=%22white%22 text-anchor=%22middle%22 dy=%22.3em%22%3EScreenshot 2%3C/text%3E%3C/svg%3E'">
+                    </div>
+                    <p class="mt-5 text-center font-semibold text-white">Analytics</p>
+                </div>
+                <div class="screenshot-card glass-card p-5 hover-lift fade-in-up" style="animation-delay: 0.4s;">
+                    <div class="bg-slate-950 aspect-video rounded-[28px] overflow-hidden shadow-[0_30px_60px_rgba(0,0,0,0.25)]">
+                        <img src="/assets/screenshot1.jpeg" alt="Screenshot 3" class="w-full h-full object-cover" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22600%22%3E%3Crect fill=%22%23f093fb%22 width=%22400%22 height=%22600%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2224%22 fill=%22white%22 text-anchor=%22middle%22 dy=%22.3em%22%3EScreenshot 3%3C/text%3E%3C/svg%3E'">
+                    </div>
+                    <p class="mt-5 text-center font-semibold text-white">Settings</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Preview Section -->
+    <section class="py-24 px-4 sm:px-6 lg:px-8 relative section-bg">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold text-center text-white mb-4 fade-in-up section-title">Watch App Demo</h2>
+            <p class="text-center section-subtitle mb-16 fade-in-up" style="animation-delay: 0.1s;">Get a polished look at the app experience with a dynamic walkthrough video.</p>
+            <div class="glass-card p-2 rounded-[32px] shadow-2xl hover-lift fade-in-up" style="animation-delay: 0.2s;">
+                <iframe class="w-full aspect-video rounded-[30px]" src="https://www.youtube.com/embed/5Ste6FkYHsg?si=YUKIXTf4OBBPalJk"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Changelog Section -->
+    <section class="py-24 px-4 sm:px-6 lg:px-8 relative section-bg">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold text-center text-white mb-4 fade-in-up section-title">What's New</h2>
+            <p class="text-center section-subtitle mb-16 fade-in-up" style="animation-delay: 0.1s;">Latest features and improvements designed to make your experience more powerful and effortless.</p>
+            <div class="glass-card rounded-[32px] p-10 hover-lift fade-in-up" style="animation-delay: 0.2s;">
+                <h3 class="text-2xl font-bold gradient-text mb-6">Version 1.0.0 - Latest Release</h3>
+                <ul class="space-y-5 text-slate-300">
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-emerald-400 mt-1 flex-shrink-0"></i>
+                        <span>Brand new user interface with modern design system</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-emerald-400 mt-1 flex-shrink-0"></i>
+                        <span>Improved performance with 40% faster load times</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-emerald-400 mt-1 flex-shrink-0"></i>
+                        <span>Enhanced security with biometric authentication</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-emerald-400 mt-1 flex-shrink-0"></i>
+                        <span>New dark mode support for comfortable viewing</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-emerald-400 mt-1 flex-shrink-0"></i>
+                        <span>Bug fixes and stability improvements</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Installation Guide -->
+    <section class="py-24 px-4 sm:px-6 lg:px-8 relative section-bg">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold text-center text-white mb-4 fade-in-up section-title">How to Install</h2>
+            <p class="text-center section-subtitle mb-16 fade-in-up" style="animation-delay: 0.1s;">Three quick and secure steps to install the APK with confidence.</p>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="feature-card p-8 rounded-[28px] hover-lift fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="w-14 h-14 gradient-bg text-white rounded-full flex items-center justify-center text-xl font-bold mb-6 shadow-[0_18px_40px_rgba(77,64,217,0.22)]">1</div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Download APK</h3>
+                    <p class="text-slate-300 leading-relaxed">Click the download button below to get the latest APK file to your device.</p>
+                </div>
+                <div class="feature-card p-8 rounded-[28px] hover-lift fade-in-up" style="animation-delay: 0.3s;">
+                    <div class="w-14 h-14 gradient-bg text-white rounded-full flex items-center justify-center text-xl font-bold mb-6 shadow-[0_18px_40px_rgba(77,64,217,0.22)]">2</div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Enable Unknown Sources</h3>
+                    <p class="text-slate-300 leading-relaxed">Go to Settings → Security and enable "Unknown Sources" for third-party apps.</p>
+                </div>
+                <div class="feature-card p-8 rounded-[28px] hover-lift fade-in-up" style="animation-delay: 0.4s;">
+                    <div class="w-14 h-14 gradient-bg text-white rounded-full flex items-center justify-center text-xl font-bold mb-6 shadow-[0_18px_40px_rgba(77,64,217,0.22)]">3</div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Install App</h3>
+                    <p class="text-slate-300 leading-relaxed">Locate the downloaded APK file and tap to install the app on your device.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download CTA Section -->
+    <section id="download" class="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden section-bg">
+        <div class="absolute inset-0 overflow-hidden">
+            <div
+                class="absolute top-0 right-0 w-96 h-96 bg-blue-500 rounded-full mix-blend-screen filter blur-3xl opacity-22 float-animation"></div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 bg-purple-500 rounded-full mix-blend-screen filter blur-3xl opacity-22 float-animation"
+                style="animation-delay: 1s;"></div>
+        </div>
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h2 class="text-4xl font-bold mb-6 text-white fade-in-up section-title">Ready to Download?</h2>
+            <p class="text-xl text-slate-300 mb-12 fade-in-up section-subtitle" style="animation-delay: 0.1s;">Join millions of users enjoying My App. Download now and experience premium speed, security, and design.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in-up" style="animation-delay: 0.2s;">
+                <a href="/app.apk" download="app.apk"
+                    class="gradient-btn text-white font-semibold py-4 px-10 rounded-full flex items-center justify-center gap-3 text-lg">
+                    <i class="fas fa-download"></i>
+                    Download APK Now
+                </a>
+                <button onclick="shareApp()"
+                    class="glass-card text-white font-semibold py-4 px-10 rounded-full flex items-center justify-center gap-3 text-lg hover:shadow-lg">
+                    <i class="fas fa-share-alt"></i>
+                    Share with Friends
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        class="relative bg-black bg-opacity-50 backdrop-blur-sm border-t border-gray-800 text-gray-400 py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8 pb-8 border-b border-gray-800">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 gradient-bg rounded-lg flex items-center justify-center">
+                            <i class="fas fa-mobile-alt text-white text-sm"></i>
+                        </div>
+                        <h4 class="text-white font-bold">My App</h4>
+                    </div>
+                    <p class="text-sm">The next generation mobile application for everyone.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#features" class="hover:text-white transition duration-300">Features</a></li>
+                        <li><a href="#screenshots" class="hover:text-white transition duration-300">Screenshots</a></li>
+                        <li><a href="#download" class="hover:text-white transition duration-300">Download</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Support</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition duration-300">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Follow Us</h4>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-lg glass-card flex items-center justify-center hover:shadow-lg transition duration-300"><i
+                                class="fab fa-facebook"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-lg glass-card flex items-center justify-center hover:shadow-lg transition duration-300"><i
+                                class="fab fa-twitter"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-lg glass-card flex items-center justify-center hover:shadow-lg transition duration-300"><i
+                                class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-sm">
+                <p>&copy; 2026 My App. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function shareApp() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'My App',
+                    text: 'Download My App - The next generation mobile application!',
+                    url: window.location.href
+                });
+            } else {
+                alert('Share My App with your friends!\nDownload: ' + window.location.href);
+            }
+        }
+
+        // Smooth scroll offset for fixed navbar
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    const element = document.querySelector(href);
+                    const navbar = document.querySelector('nav');
+                    const offset = navbar ? navbar.offsetHeight : 0;
+                    const top = element.offsetTop - offset;
+                    window.scrollTo({
+                        top: top,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</body>
+
+</html>
